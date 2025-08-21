@@ -30,6 +30,8 @@ public class TPACommands {
                 .executes(TPACommands::tpCancelLast)
                 .then(Commands.argument("player", EntityArgument.player())
                         .executes(TPACommands::tpCancel)));
+        dispatcher.register(Commands.literal("tplist")
+                .executes(TPACommands::tpList));
     }
 
     private static int tpa(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -69,6 +71,11 @@ public class TPACommands {
 
     private static int tpCancel(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         TPAManager.tpCancel(thisPlayer(context), thatPlayer(context));
+        return 1;
+    }
+    
+    private static int tpList(CommandContext<CommandSourceStack> context) {
+        TPAManager.tpList(thisPlayer(context));
         return 1;
     }
 

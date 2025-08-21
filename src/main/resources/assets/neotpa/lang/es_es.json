@@ -1,0 +1,43 @@
+{
+  "commands.neotpa.tpa.sent.0": "✉ Has enviado una solicitud de teletransporte a %s",
+  "commands.neotpa.tpa.sent.1": "⏱ La solicitud expirará en 60 segundos. Escribe %s para cancelar.",
+  "commands.neotpa.tpa.received.0": "📨 %s quiere teletransportarse a tu ubicación",
+  "commands.neotpa.tpa.received.1": "✅ %s para aceptar | ❌ %s para rechazar",
+  "commands.neotpa.tpa.already_sent": "⚠ Ya tienes una solicitud pendiente con %s",
+  "commands.neotpa.tpa.expired.sender": "⏰ Tu solicitud de teletransporte a %s ha expirado",
+  "commands.neotpa.tpa.expired.receiver": "⏰ La solicitud de teletransporte de %s ha expirado",
+  
+  "commands.neotpa.tpahere.sent.0": "✉ Has solicitado que %s se teletransporte hacia ti",
+  "commands.neotpa.tpahere.sent.1": "⏱ La solicitud expirará en 60 segundos. Escribe %s para cancelar.",
+  "commands.neotpa.tpahere.received.0": "📨 %s quiere que te teletransportes a su ubicación",
+  "commands.neotpa.tpahere.received.1": "✅ %s para aceptar | ❌ %s para rechazar",
+  "commands.neotpa.tpahere.already_sent": "⚠ Ya tienes una solicitud pendiente con %s",
+  "commands.neotpa.tpahere.expired.sender": "⏰ Tu solicitud para que %s venga hacia ti ha expirado",
+  "commands.neotpa.tpahere.expired.receiver": "⏰ La solicitud de %s para que vayas hacia él/ella ha expirado",
+  
+  "commands.neotpa.tpaccept.success_from": "✅ %s ha aceptado tu solicitud de teletransporte",
+  "commands.neotpa.tpaccept.success_to": "✅ Has aceptado la solicitud de teletransporte de %s",
+  "commands.neotpa.tpaccept.teleporting": "🌟 Teletransportando en %s segundos...",
+  "commands.neotpa.tpaccept.failure_dimension": "❌ No se puede aceptar - %s está en otra dimensión",
+  "commands.neotpa.tpaccept.failure_no_tpa": "❌ No tienes solicitudes de teletransporte pendientes",
+  "commands.neotpa.tpaccept.failure_no_tpa_from_player": "❌ No tienes solicitudes pendientes de %s",
+  
+  "commands.neotpa.tpdeny.success_from": "❌ %s ha rechazado tu solicitud de teletransporte",
+  "commands.neotpa.tpdeny.success_to": "❌ Has rechazado la solicitud de teletransporte de %s",
+  "commands.neotpa.tpdeny.failure_no_tpa": "❌ No tienes solicitudes de teletransporte pendientes",
+  "commands.neotpa.tpdeny.failure_no_tpa_from_player": "❌ No tienes solicitudes pendientes de %s",
+  
+  "commands.neotpa.tpcancel.success_from": "🚫 Has cancelado tu solicitud de teletransporte a %s",
+  "commands.neotpa.tpcancel.success_to": "🚫 %s ha cancelado su solicitud de teletransporte",
+  "commands.neotpa.tpcancel.failure_no_tpa": "❌ No tienes solicitudes de teletransporte enviadas",
+  "commands.neotpa.tpcancel.failure_no_tpa_from_player": "❌ No tienes solicitudes enviadas a %s",
+  
+  "commands.neotpa.tplist.header": "📋 Solicitudes de teletransporte pendientes:",
+  "commands.neotpa.tplist.incoming": "  ← Entrante de %s (expira en %ss)",
+  "commands.neotpa.tplist.outgoing": "  → Saliente a %s (expira en %ss)",
+  "commands.neotpa.tplist.empty": "📭 No tienes solicitudes pendientes",
+  
+  "commands.neotpa.teleport.countdown": "⏳ Teletransporte en %s...",
+  "commands.neotpa.teleport.cancelled": "❌ Teletransporte cancelado - te has movido",
+  "commands.neotpa.teleport.success": "✨ ¡Teletransporte exitoso!"
+}
