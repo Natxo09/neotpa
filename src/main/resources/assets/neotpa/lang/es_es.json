@@ -18,7 +18,8 @@
   "commands.neotpa.tpaccept.success_from": "✅ %s ha aceptado tu solicitud de teletransporte",
   "commands.neotpa.tpaccept.success_to": "✅ Has aceptado la solicitud de teletransporte de %s",
   "commands.neotpa.tpaccept.teleporting": "🌟 Teletransportando en %s segundos...",
-  "commands.neotpa.tpaccept.failure_dimension": "❌ No se puede aceptar - %s está en otra dimensión",
+  "commands.neotpa.tpaccept.failure_dimension": "❌ No se puede aceptar - %s está en otra dimensión (obsoleto)",
+  "commands.neotpa.dimension.traveling": "⚡ Viajando entre dimensiones...",
   "commands.neotpa.tpaccept.failure_no_tpa": "❌ No tienes solicitudes de teletransporte pendientes",
   "commands.neotpa.tpaccept.failure_no_tpa_from_player": "❌ No tienes solicitudes pendientes de %s",
   

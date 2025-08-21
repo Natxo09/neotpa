@@ -1,6 +1,9 @@
 package ihh.neotpa;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 public abstract sealed class TPARequest permits TPARequest.Normal, TPARequest.Here {
     private final ServerPlayer sender;
@@ -32,6 +35,30 @@ public abstract sealed class TPARequest permits TPARequest.Normal, TPARequest.He
     }
 
     public abstract void execute();
+    
+    protected void teleportToDimension(ServerPlayer playerToTeleport, ServerPlayer targetPlayer) {
+        ServerLevel targetLevel = targetPlayer.serverLevel();
+        
+        // Si están en diferentes dimensiones, necesitamos cambiar de dimensión
+        if (playerToTeleport.level() != targetLevel) {
+            // En versiones más recientes de NeoForge, simplemente usamos teleportTo con el nivel destino
+            playerToTeleport.teleportTo(
+                targetLevel,
+                targetPlayer.getX(), 
+                targetPlayer.getY(), 
+                targetPlayer.getZ(),
+                playerToTeleport.getYRot(),
+                playerToTeleport.getXRot()
+            );
+        } else {
+            // Si están en la misma dimensión, teletransporte simple
+            playerToTeleport.teleportTo(
+                targetPlayer.getX(), 
+                targetPlayer.getY(), 
+                targetPlayer.getZ()
+            );
+        }
+    }
 
     public static final class Normal extends TPARequest {
         public Normal(ServerPlayer sender, ServerPlayer receiver) {
@@ -40,7 +67,7 @@ public abstract sealed class TPARequest permits TPARequest.Normal, TPARequest.He
 
         @Override
         public void execute() {
-            getSender().teleportTo(getReceiver().getX(), getReceiver().getY(), getReceiver().getZ());
+            teleportToDimension(getSender(), getReceiver());
         }
     }
 
@@ -51,7 +78,7 @@ public abstract sealed class TPARequest permits TPARequest.Normal, TPARequest.He
 
         @Override
         public void execute() {
-            getReceiver().teleportTo(getSender().getX(), getSender().getY(), getSender().getZ());
+            teleportToDimension(getReceiver(), getSender());
         }
     }
 }

@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedList;
@@ -116,27 +117,32 @@ public class TPAManager {
                 return;
             }
             
-            if (request.getSender().level() == request.getReceiver().level()) {
-                // Notificar teletransporte inminente
-                request.getSender().sendSystemMessage(translatableColored(TPACCEPT_SUCCESS_FROM, ChatFormatting.GREEN, nameColored(request.getReceiver())));
-                request.getReceiver().sendSystemMessage(translatableColored(TPACCEPT_SUCCESS_TO, ChatFormatting.GREEN, nameColored(request.getSender())));
+            // Ya no verificamos si est\u00e1n en la misma dimensi\u00f3n, ahora lo manejamos
+            // Notificar teletransporte inminente
+            request.getSender().sendSystemMessage(translatableColored(TPACCEPT_SUCCESS_FROM, ChatFormatting.GREEN, nameColored(request.getReceiver())));
+            request.getReceiver().sendSystemMessage(translatableColored(TPACCEPT_SUCCESS_TO, ChatFormatting.GREEN, nameColored(request.getSender())));
+            
+            // Si est\u00e1n en diferentes dimensiones, avisar
+            if (request.getSender().level() != request.getReceiver().level()) {
+                ServerPlayer teleportingPlayer = (request instanceof TPARequest.Normal) ? request.getSender() : request.getReceiver();
+                ServerPlayer targetPlayer = (request instanceof TPARequest.Normal) ? request.getReceiver() : request.getSender();
                 
-                // Efectos de sonido
-                request.getSender().playNotifySound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7f, 1.0f);
-                request.getReceiver().playNotifySound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7f, 1.0f);
-                
-                // Ejecutar teletransporte con un pequeño delay
-                request.getSender().sendSystemMessage(translatableColored(TPACCEPT_TELEPORTING, ChatFormatting.LIGHT_PURPLE, Component.literal("3")));
-                
-                request.execute();
-                REQUESTS.remove(request);
-                
-                // Mensaje de éxito
-                request.getSender().sendSystemMessage(translatableColored(TELEPORT_SUCCESS, ChatFormatting.GREEN));
-                
-            } else {
-                to.sendSystemMessage(translatableColored(TPACCEPT_FAILURE_DIMENSION, ChatFormatting.RED, nameColored(request.getSender())));
+                String dimensionName = getDimensionName(targetPlayer.level());
+                teleportingPlayer.sendSystemMessage(Component.literal("\u00a7d⚡ Viajando a " + dimensionName + "..."));
             }
+            
+            // Efectos de sonido
+            request.getSender().playNotifySound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7f, 1.0f);
+            request.getReceiver().playNotifySound(SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7f, 1.0f);
+            
+            // Ejecutar teletransporte con un peque\u00f1o delay
+            request.getSender().sendSystemMessage(translatableColored(TPACCEPT_TELEPORTING, ChatFormatting.LIGHT_PURPLE, Component.literal("3")));
+            
+            request.execute();
+            REQUESTS.remove(request);
+            
+            // Mensaje de \u00e9xito
+            request.getSender().sendSystemMessage(translatableColored(TELEPORT_SUCCESS, ChatFormatting.GREEN));
         } else if (from != null) {
             to.sendSystemMessage(translatableColored(TPACCEPT_FAILURE_NO_TPA_FROM_PLAYER, ChatFormatting.RED, nameColored(from)));
         } else {
@@ -254,6 +260,18 @@ public class TPAManager {
         
         if (!hasRequests) {
             player.sendSystemMessage(translatableColored(TPLIST_EMPTY, ChatFormatting.GRAY));
+        }
+    }
+    
+    private static String getDimensionName(Level level) {
+        if (level.dimension() == Level.OVERWORLD) {
+            return "Overworld";
+        } else if (level.dimension() == Level.NETHER) {
+            return "Nether";
+        } else if (level.dimension() == Level.END) {
+            return "End";
+        } else {
+            return level.dimension().location().toString();
         }
     }
 }
